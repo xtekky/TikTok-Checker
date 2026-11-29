@@ -8,19 +8,17 @@
   <a href="https://tikultra.com/tools/tiktok-username-checker?utm_source=github&utm_medium=readme&utm_campaign=tiktok-checker&utm_content=btn-try"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-try-dark.png"><img src="assets/btn-try-light.png" alt="Try It Online" height="52"></picture></a>
 </p>
 
-# TikTok Rare Username Checker
+# TikTok Checker
 
-Fast TikTok rare username checker from a wordlist (`usernames.txt`) or random 3L/4L generator.  
-Checks real registration availability so **banned usernames are filtered out** (no fake web `404` hits), saves available handles live as they drop, and pings your **Telegram bot** or **Discord webhook** on every hit.
+Fast TikTok rare username checker in Python. Checks real registration availability from a wordlist (`usernames.txt`) or random 3L/4L generator so banned handles don't show up as fake available hits. Saves hits as they come in and sends Telegram or Discord alerts when one drops.
 
-### Features
-- **Filters banned handles** — separates `AVAILABLE`, `TAKEN` (including banned/reserved), and `INVALID`
-- **Wordlist & rare-length filtering** — scan `usernames.txt` concurrently with `--min-len` / `--max-len` (e.g. only 3L/4L handles)
-- **Built-in handle generator** — generate & check random 3L / 4L / 5L handles (`--gen 4 --charset letters`)
-- **Telegram Bot & Discord alerts** — instant notifications on every available hit via `bin/config.json` or CLI flags
-- **Live hit saving** — appends `.txt` hits to disk immediately (safe on `Ctrl+C`), plus `.csv` and `--json` export
-- **Bulk status mode** — check active vs banned/missing profiles (followers, region, verified) 25 at a time
-- **No proxies or cookies** — uses a free key from [tikultra.com](https://tikultra.com/signup?ref=ttchecker) under the hood
+- filters banned and reserved handles (no web 404 false positives)
+- multi-threaded wordlist checking with `--min-len` / `--max-len` filters
+- built-in 3L / 4L / 5L handle generator (`--gen 4 --charset letters`)
+- Telegram bot & Discord webhook alerts via `bin/config.json` or CLI flags
+- appends `.txt` hits to disk live (safe on Ctrl+C), plus `.csv` and `--json` export
+- bulk profile status check (`--status`, 25 per call) for active vs banned/missing accounts
+- no proxies or cookies needed, just a free key from [tikultra.com](https://tikultra.com/signup?ref=ttchecker)
 
 ### Setup
 
@@ -30,7 +28,7 @@ cp .env.example .env
 # add your free key from https://tikultra.com/signup?ref=ttchecker to .env
 ```
 
-Optional — drop your Telegram bot token / chat ID or Discord webhook into [`bin/config.json`](bin/config.json) to get pinged automatically on hits:
+If you want Telegram or Discord pings on hits, fill in [`bin/config.json`](bin/config.json):
 
 ```json
 {
@@ -53,20 +51,20 @@ Optional — drop your Telegram bot token / chat ID or Discord webhook into [`bi
 # check a wordlist and save available hits live
 python checker.py -f bin/usernames.txt -t 3 -a -o available.txt
 
-# filter a dictionary wordlist down to rare <=4 char handles
+# filter a big wordlist down to <=4 char handles
 python checker.py -f wordlist.txt --max-len 4 -o rare.txt
 
-# generate & check 25 random 4-letter handles
+# generate and check 25 random 4-letter handles
 python checker.py --gen 4 -n 25 --charset letters -o hits.txt
 
-# check specific handles + Telegram bot alert
+# check specific handles with Telegram alert flags
 python checker.py coolhandle rare4l --tg-token "$TG_TOKEN" --tg-chat "$TG_CHAT"
 
-# bulk account status (active vs banned/missing + followers, region, verified)
+# bulk status check (active vs banned/missing + followers, region, verified)
 python checker.py --status -f bin/usernames.txt -o status.csv
 ```
 
-### Example Output
+### Output
 
 ```text
   _____ _ _  _____     _     ___ _           _
@@ -83,10 +81,10 @@ python checker.py --status -f bin/usernames.txt -o status.csv
   saved -> available.txt
 ```
 
-### Community
+### Telegram
 
-Questions, wordlists, or script updates? Join the Telegram group: [t.me/onlpx](https://t.me/onlpx)
+Questions, wordlists, or updates: [t.me/onlpx](https://t.me/onlpx)
 
 ---
 
-<sub>Legacy local web-signer scripts remain archived under <code>old/</code> and <code>signer/</code>.</sub>
+<sub>Old local web-signer scripts are kept in <code>old/</code> and <code>signer/</code>.</sub>

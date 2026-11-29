@@ -80,9 +80,9 @@ class CheckerError(RuntimeError):
 
     def _format(self) -> str:
         if self.status == 401:
-            return f'invalid API key ({self.code}) — get one at {KEY_URL}'
+            return f'invalid API key ({self.code}). get one at {KEY_URL}'
         if self.status == 402:
-            return f'quota limit reached — manage credits at {QUOTA_URL}'
+            return f'quota limit reached. top up at {QUOTA_URL}'
         return f'[{self.status} {self.code}] {self.message}'
 
 
@@ -118,7 +118,7 @@ def resolve_api_key(api_key: str | None = None) -> str:
                     return cleaned
 
     raise RuntimeError(
-        f'TIKULTRA_API_KEY is not set — add it to .env or your environment.\n'
+        f'TIKULTRA_API_KEY is not set (add it to .env or your environment).\n'
         f'Free key: {KEY_URL}'
     )
 
@@ -448,7 +448,7 @@ def run_availability(
     except KeyboardInterrupt:
         stop.set()
         if not json_mode:
-            print(pal.dim('\ninterrupted — wrapping up...'))
+            print(pal.dim('\ninterrupted, wrapping up...'))
 
     if fatal:
         print(f'error: {fatal[0]}', file=sys.stderr)
